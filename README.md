@@ -50,7 +50,7 @@ A REST API for managing a library: books, patrons, and borrowing records. Built 
    ```
 3. Start the application:
    ```bash
-   ./mvnw spring-boot:run
+   mvn spring-boot:run
    ```
 4. Call the API on port 8888:
    ```bash
@@ -63,6 +63,14 @@ A REST API for managing a library: books, patrons, and borrowing records. Built 
 curl -u admin:choose_a_password -X POST http://localhost:8888/api/books \
   -H "Content-Type: application/json" \
   -d '{"title":"Clean Code","author":"Robert C. Martin","publicationYear":2008,"isbn":"9780132350884"}'
+```
+
+## Run the controller tests
+
+They need the environment variables above, but no database.
+
+```bash
+mvn test -Dtest="*ControllerTest"
 ```
 
 ## Project structure
