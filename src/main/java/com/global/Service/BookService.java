@@ -3,6 +3,7 @@ package com.global.Service;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import com.global.Controller.ResourceNotFoundException;
 import com.global.Model.Book;
 import com.global.Repository.BookRepo;
 
@@ -17,8 +18,7 @@ public class BookService {
 	    }
 
 	    public Book getBookById(Long id) {
-	        return bookRepo.findById(id).get();
-	        //.orElseThrow(() -> new ResourceNotFoundException("Book not found"));
+	        return bookRepo.findById(id).orElseThrow(() -> new ResourceNotFoundException("Book not found"));
 	    }
 
 	    public Book addBook(Book book) {
